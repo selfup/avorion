@@ -1,7 +1,7 @@
 import { h } from 'hyperapp';
 import Traders from './Traders';
 
-export default result => {
+export default (result, onSelect) => {
   const legal = result['Illegal?'] === 'no' ? 'LEGAL' : 'ILLEGAL';
 
   const dangerous =
@@ -11,8 +11,22 @@ export default result => {
 
   const boughtBy = result['Bought By'] ? result['Bought By'] : 'No One';
 
+  const select = () => typeof onSelect === 'function' && onSelect(result);
+  const onKeyDown = e => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      select();
+    }
+  };
+
   return (
-    <article class="card">
+    <article
+      class="card good-card"
+      role="button"
+      tabindex="0"
+      onclick={select}
+      onkeydown={onKeyDown}
+    >
       <h1>{result.Name}</h1>
       <p>Volume: {result.Volume}</p>
       <p>Avg Price: {result['Avg. Price']}</p>
