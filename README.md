@@ -65,7 +65,3 @@ stations) to work out, for each good, which stations **sell** it (from their
 `Production Materials` tables, mine `Goods Used` lists, and consumer-station
 `Goods` lists). Fetched pages are cached in `.wiki_cache/` and reused on the
 next run; delete that folder to force a full refresh.
-
-> The old `parseWikiGoods.js` + `raw_wiki_info/` pair read the pre-2.0 Goods
-> page, which carried `Sold By` / `Bought By` columns directly. The wiki dropped
-> those columns in 2023, so that approach no longer works.

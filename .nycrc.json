@@ -1,4 +1,4 @@
 {
-  "exclude": ["test/**", "src/index.js", "parseWikiGoods.js"],
+  "exclude": ["test/**", "src/index.js"],
   "reporter": ["text", "html"]
 }
