@@ -6,11 +6,25 @@ const resultsLoader = Comp => (results, data) =>
   results.map(result => Comp(result, data));
 
 const goodInput = handler => (
-  <input onkeyup={handler} placeholder="type stuff here" />
+  <input
+    type="text"
+    onkeyup={handler}
+    placeholder="Search goods by name..."
+    aria-label="Filter goods by name"
+    autocomplete="off"
+    spellcheck="false"
+  />
 );
 
 const stationInput = handler => (
-  <input onkeyup={handler} placeholder="type stuff here" />
+  <input
+    type="text"
+    onkeyup={handler}
+    placeholder="Search stations by name..."
+    aria-label="Filter stations by name"
+    autocomplete="off"
+    spellcheck="false"
+  />
 );
 
 export default (
@@ -20,14 +34,11 @@ export default (
   <div class="counter">
     <h3>Filter {goodSearch ? 'Goods' : 'Stations'}</h3>
 
-    <br />
-    <button onclick={bitFlip}>
+    <button type="button" onclick={bitFlip}>
       {goodSearch
         ? 'Switch to Station Search by name'
         : 'Switch to Good Search by name'}
     </button>
-    <br />
-    <br />
 
     {goodSearch ? goodInput(searchGoods) : stationInput(searchStations)}
 

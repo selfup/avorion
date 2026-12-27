@@ -1,112 +1,321 @@
+:root {
+  --bg: #faf9f7;
+  --surface: #ffffff;
+  --surface-hover: #f3f1ed;
+  --border: #e4e1da;
+  --border-hover: #c9c4b8;
+  --text: #1c1b19;
+  --text-soft: #3f3c37;
+  --text-muted: #6e6a62;
+  --accent: #1d6fd6;
+  --accent-hover: #1353a6;
+  --ok-bg: #edf7f0;
+  --ok-border: #c3e2cc;
+  --ok-text: #1e6b38;
+  --danger-bg: #fdf0f1;
+  --danger-border: #f0c2c7;
+  --danger-text: #a61e2d;
+  --radius: 10px;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    Ubuntu, Helvetica, Arial, sans-serif, 'Apple Color Emoji',
+    'Segoe UI Emoji', 'Segoe UI Symbol';
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    'Liberation Mono', monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #16171a;
+    --surface: #1d1f24;
+    --surface-hover: #24272e;
+    --border: #2b2e36;
+    --border-hover: #424754;
+    --text: #f3ece1;
+    --text-soft: #d6cfc3;
+    --text-muted: #989288;
+    --accent: #6cb4ff;
+    --accent-hover: #96cbff;
+    --ok-bg: rgba(74, 222, 128, 0.1);
+    --ok-border: rgba(74, 222, 128, 0.28);
+    --ok-text: #86efac;
+    --danger-bg: rgba(248, 113, 113, 0.12);
+    --danger-border: rgba(248, 113, 113, 0.32);
+    --danger-text: #fca5a5;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
-  background-color: #36393f;
-  padding: 20px;
-  font-family: sans-serif;
-  min-height: 100vh;
   margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
   font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.counter {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: clamp(2rem, 5vw, 3.5rem) 1.25rem 3.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'title button'
+    'input input'
+    'results results';
+  align-items: center;
+  gap: 1rem 1.25rem;
+}
+
+.counter > h3 {
+  grid-area: title;
+  margin: 0;
+  font-size: clamp(1.35rem, 4vw, 1.75rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: var(--text);
+}
+
+.counter > button {
+  grid-area: button;
+  min-height: 44px;
+  padding: 0.55rem 1rem;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease,
+    color 150ms ease;
+}
+
+.counter > button:hover {
+  background-color: var(--surface-hover);
+  border-color: var(--border-hover);
+  color: var(--accent-hover);
+}
+
+.counter > button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.counter > input {
+  grid-area: input;
+  width: 100%;
+  min-height: 46px;
+  padding: 0.65rem 0.95rem;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.4;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.counter > input::placeholder {
+  color: var(--text-muted);
+}
+
+.counter > input:hover {
+  border-color: var(--border-hover);
+}
+
+.counter > input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 25%, transparent);
+}
+
+.counter > section {
+  grid-area: results;
+  margin: 0.75rem 0 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+  gap: 0.85rem;
+  align-items: stretch;
+}
+
+/* Good cards */
+article.card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.1rem 1.2rem;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text-soft);
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+article.card:hover {
+  background-color: var(--surface-hover);
+  border-color: var(--border-hover);
+}
+
+article.card h1 {
+  margin: 0 0 0.55rem;
+  font-size: 1.075rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+  color: var(--text);
+}
+
+article.card p {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.825rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+article.card p:last-of-type {
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+article.card h4,
+section.stations h4 {
+  margin: 0.9rem 0 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+article.card ul,
+section.stations ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+article.card li,
+section.stations li {
+  font-size: 0.8rem;
+  line-height: 1.35;
+  color: var(--text-soft);
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.22rem 0.55rem;
+}
+
+article.card ul:last-of-type {
+  margin-bottom: 1rem;
+}
+
+/* Status badges (.bad = LEGAL/SAFE, .good = ILLEGAL/DANGEROUS) */
+article.card h5 {
+  margin: 0.4rem 0 0;
+  padding: 0.35rem 0.65rem;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.3;
+}
+
+article.card h5:first-of-type {
+  margin-top: auto;
 }
 
 .bad {
-  width: 300px;
-  background-color: rgb(48, 192, 91);
-  color: #fff;
+  background-color: var(--ok-bg);
+  border-color: var(--ok-border);
+  color: var(--ok-text);
 }
 
 .good {
-  width: 300px;
-  background-color: rgb(199, 21, 45);
-  color: #fff;
+  background-color: var(--danger-bg);
+  border-color: var(--danger-border);
+  color: var(--danger-text);
 }
 
-h3 {
-  color: white;
-  font-size: 2em;
-  font-family: sans-serif;
-}
-
-h1 {
-  font-size: 1.5em;
-  text-decoration: underline;
-  color: white;
-}
-
-button {
-  border-radius: 5px;
-  height: 30px;
-  width: 225px;
-  font-size: 0.85em;
-  font-family: sans-serif;
-}
-
-input {
-  outline: 0;
-  border-width: 0 0 1.5px;
-  border-color: #1e90ff;
-  border-radius: 5px;
-  height: 25px;
-  width: 220px;
-  font-size: 1.2em;
-  color: gray;
-}
-
-article.card {
-  color: wheat;
-  min-height: 450px;
-}
-
-.card {
-  vertical-align: top;
-  padding: 10px;
-  margin: 15px 10px 15px 10px;
-  margin: 15px 10px;
-  border-radius: 5px;
-  border-style: solid;
-  border-width: 0.5px;
-  border-color: lightgray;
-  border: 0.5px solid #d3d3d3;
-  display: inline-block;
-  background-color: lightcyan;
-  background-color: #2f3136;
-  width: 305px;
-  -webkit-box-shadow: 0 8px 6px -6px grey;
-  -webkit-box-shadow: 0 8px 6px -6px lightgrey;
-  -moz-box-shadow: 0 8px 6px -6px grey;
-  box-shadow: 0px 8px 8px -6px grey;
-}
-
-.stations {
-  margin-left: 10px;
-}
-
-input {
-  outline: 0;
-  border-width: 0 0 1.5px 0;
-  border-color: dodgerblue;
-}
-
-input:focus {
-  border-color: rgb(43, 7, 248);
-  box-shadow: 0 8px 8px -6px lightgrey;
-}
-
-h5 {
-  padding-left: 5px;
-}
-
-.bad,
-.good {
-  width: 300px;
-  color: #fff;
-  border-radius: 4px;
-  height: 20px;
-  padding-top: 4px;
-}
-
-section {
-  margin-left: -10px;
-}
-
+/* Station results */
 section.stations {
-  color: wheat;
+  grid-column: 1 / -1;
+  width: 100%;
+  max-width: 720px;
+  padding: 1.25rem 1.4rem;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+section.stations h1 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.2rem, 3.5vw, 1.5rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: var(--text);
+  text-transform: capitalize;
+}
+
+section.stations h1:empty {
+  display: none;
+}
+
+section.stations h1:empty + h4 {
+  margin-top: 0;
+}
+
+@media (max-width: 600px) {
+  .counter {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      'title'
+      'button'
+      'input'
+      'results';
+  }
+
+  .counter > button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
 }
