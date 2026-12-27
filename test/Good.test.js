@@ -27,7 +27,7 @@ describe('Good', () => {
     const vnode = Good(legalGood);
 
     expect(vnode.name).to.equal('article');
-    expect(vnode.props.class).to.equal('card');
+    expect(vnode.props.class).to.equal('card good-card');
     expect(findChild(vnode, 'h1').children).to.deep.equal(['Acid']);
     expect(findChild(vnode, 'p').children).to.deep.equal(['Volume: ', '1']);
     expect(findChildren(vnode, 'p')[1].children).to.deep.equal([
@@ -74,5 +74,26 @@ describe('Good', () => {
       'NOT SAFE - DANGEROUS',
     ]);
     expect(labels.map(h5 => h5.props.class)).to.deep.equal(['good', 'good']);
+  });
+
+  it('invokes onSelect when clicked or activated via Enter/Space', () => {
+    const selected = [];
+    const vnode = Good(legalGood, good => selected.push(good));
+
+    vnode.props.onclick();
+    expect(selected).to.deep.equal([legalGood]);
+
+    let prevented = 0;
+    vnode.props.onkeydown({ key: 'Enter', preventDefault: () => { prevented += 1; } });
+    vnode.props.onkeydown({ key: ' ', preventDefault: () => { prevented += 1; } });
+    vnode.props.onkeydown({ key: 'Escape', preventDefault: () => { prevented += 1; } });
+
+    expect(prevented).to.equal(2);
+    expect(selected).to.have.length(3);
+  });
+
+  it('ignores click safely when onSelect is omitted or not a function', () => {
+    expect(() => Good(legalGood).props.onclick()).to.not.throw();
+    expect(() => Good(legalGood, 1).props.onclick()).to.not.throw();
   });
 });

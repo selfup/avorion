@@ -75,13 +75,13 @@ body {
   margin: 0 auto;
   padding: clamp(2rem, 5vw, 3.5rem) 1.25rem 3.5rem;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: auto minmax(0, 1fr);
   grid-template-areas:
-    'title button'
-    'input input'
+    'title title'
+    'button input'
     'results results';
   align-items: center;
-  gap: 1rem 1.25rem;
+  gap: 1rem 0.75rem;
 }
 
 .counter > h3 {
@@ -96,8 +96,9 @@ body {
 
 .counter > button {
   grid-area: button;
-  min-height: 44px;
+  min-height: 46px;
   padding: 0.55rem 1rem;
+  white-space: nowrap;
   background-color: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -150,6 +151,10 @@ body {
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 25%, transparent);
 }
 
+.counter.detail-view {
+  display: block;
+}
+
 .counter > section {
   grid-area: results;
   margin: 0.75rem 0 0;
@@ -161,7 +166,14 @@ body {
   align-items: stretch;
 }
 
-/* Good cards */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+  gap: 0.85rem;
+  align-items: stretch;
+}
+
+/* Cards */
 article.card {
   display: flex;
   flex-direction: column;
@@ -170,12 +182,22 @@ article.card {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   color: var(--text-soft);
+  cursor: pointer;
   transition: background-color 150ms ease, border-color 150ms ease;
 }
 
 article.card:hover {
   background-color: var(--surface-hover);
   border-color: var(--border-hover);
+}
+
+article.card:hover h1 {
+  color: var(--accent-hover);
+}
+
+article.card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 article.card h1 {
@@ -185,6 +207,7 @@ article.card h1 {
   letter-spacing: -0.015em;
   line-height: 1.3;
   color: var(--text);
+  transition: color 150ms ease;
 }
 
 article.card p {
@@ -195,13 +218,12 @@ article.card p {
   color: var(--text-muted);
 }
 
-article.card p:last-of-type {
+article.card:not(.station-card) p:last-of-type {
   padding-bottom: 0.75rem;
   border-bottom: 1px solid var(--border);
 }
 
-article.card h4,
-section.stations h4 {
+article.card h4 {
   margin: 0.9rem 0 0.45rem;
   font-family: var(--font-mono);
   font-size: 0.72rem;
@@ -211,8 +233,7 @@ section.stations h4 {
   color: var(--text-muted);
 }
 
-article.card ul,
-section.stations ul {
+article.card ul {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -221,8 +242,7 @@ section.stations ul {
   gap: 0.35rem;
 }
 
-article.card li,
-section.stations li {
+article.card li {
   font-size: 0.8rem;
   line-height: 1.35;
   color: var(--text-soft);
@@ -232,7 +252,7 @@ section.stations li {
   padding: 0.22rem 0.55rem;
 }
 
-article.card ul:last-of-type {
+article.card:not(.station-card) ul:last-of-type {
   margin-bottom: 1rem;
 }
 
@@ -266,35 +286,119 @@ article.card h5:first-of-type {
   color: var(--danger-text);
 }
 
-/* Station results */
-section.stations {
-  grid-column: 1 / -1;
-  width: 100%;
-  max-width: 720px;
-  padding: 1.25rem 1.4rem;
+/* Station cards */
+article.station-card h1 {
+  padding-bottom: 0.7rem;
+  margin-bottom: 0;
+  border-bottom: 1px solid var(--border);
+}
+
+article.station-card p.empty,
+.detail-group p.empty {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.825rem;
+  color: var(--text-muted);
+}
+
+/* Good detail view */
+.detail-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0.4rem 0.85rem;
   background-color: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  color: var(--text-muted);
-  font-size: 0.9rem;
+  color: var(--text-soft);
+  font-family: var(--font-mono);
+  font-size: 0.825rem;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease,
+    color 150ms ease;
 }
 
-section.stations h1 {
-  margin: 0 0 0.75rem;
-  font-size: clamp(1.2rem, 3.5vw, 1.5rem);
+.back-link:hover {
+  background-color: var(--surface-hover);
+  border-color: var(--border-hover);
+  color: var(--accent-hover);
+}
+
+.back-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.detail-header {
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.detail-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+}
+
+.detail-header h1 {
+  margin: 0;
+  font-size: clamp(1.5rem, 4.5vw, 2rem);
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.25;
   color: var(--text);
-  text-transform: capitalize;
 }
 
-section.stations h1:empty {
-  display: none;
+.detail-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
 }
 
-section.stations h1:empty + h4 {
-  margin-top: 0;
+.badge {
+  display: inline-block;
+  padding: 0.3rem 0.65rem;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.3;
+}
+
+.detail-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.25rem;
+  margin-top: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.detail-group {
+  margin-top: 2rem;
+}
+
+.section-title {
+  margin: 0 0 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
 }
 
 @media (max-width: 600px) {
