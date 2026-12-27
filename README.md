@@ -10,17 +10,23 @@ Data comes from the Avorion wiki: <https://avorion.fandom.com/wiki/Goods>
 
 Requires Node `22.18+` (or `24.11+`) and npm.
 
+### Install
+
 Install dependencies:
 
 ```bash
 npm install
 ```
 
+### Dev Server
+
 Run the local dev server with live reload at `http://localhost:1234`:
 
 ```bash
 npm start
 ```
+
+### Build
 
 Builds the static bundle into `build/` and copies `build/index.html` to `./index.html`:
 
